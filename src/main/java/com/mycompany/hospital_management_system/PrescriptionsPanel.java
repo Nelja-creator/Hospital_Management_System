@@ -6,6 +6,7 @@ package com.mycompany.hospital_management_system;
 import java.sql.*;
 import javax.swing.JOptionPane;
 import static javax.swing.JOptionPane.YES_NO_OPTION;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -17,8 +18,11 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
      * Creates new form PrescriptionsPanel
      */
     public PrescriptionsPanel() {
-        initComponents();
-    }
+    initComponents();
+    spinnerDURATION.setModel(new javax.swing.SpinnerNumberModel(1, 1, 365, 1));
+    spinnerDURATION.setEditor(new javax.swing.JSpinner.NumberEditor(spinnerDURATION, "0' days'"));
+    loadPrescriptions("");
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -48,16 +52,24 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
         spinnerDURATION = new javax.swing.JSpinner();
         jLabel1 = new javax.swing.JLabel();
 
-        jPanel1.setBackground(new java.awt.Color(255, 102, 102));
+        jPanel1.setBackground(new java.awt.Color(236, 240, 241));
 
-        jPanel2.setBackground(new java.awt.Color(255, 153, 153));
+        jPanel2.setBackground(new java.awt.Color(44, 62, 80));
 
+        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Record Id");
 
+        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Medicine Name");
 
+        jLabel4.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Dosage");
 
+        jLabel5.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Duration");
 
         txtMEDNAME.addActionListener(new java.awt.event.ActionListener() {
@@ -84,6 +96,8 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(jTable1);
 
+        btnSAVE.setBackground(new java.awt.Color(52, 152, 221));
+        btnSAVE.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnSAVE.setText("SAVE");
         btnSAVE.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -91,6 +105,8 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
             }
         });
 
+        btnCLEAR.setBackground(new java.awt.Color(52, 152, 221));
+        btnCLEAR.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnCLEAR.setText("CLEAR");
         btnCLEAR.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -98,6 +114,8 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
             }
         });
 
+        btnnUPDATE.setBackground(new java.awt.Color(52, 152, 221));
+        btnnUPDATE.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnnUPDATE.setText("UPDATE");
         btnnUPDATE.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -105,6 +123,8 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
             }
         });
 
+        btnSEARCH.setBackground(new java.awt.Color(52, 152, 221));
+        btnSEARCH.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnSEARCH.setText("SEARCH");
         btnSEARCH.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -112,6 +132,8 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
             }
         });
 
+        btnDELETE.setBackground(new java.awt.Color(52, 152, 221));
+        btnDELETE.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnDELETE.setText("DELETE");
         btnDELETE.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -126,13 +148,13 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 916, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(42, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(spinnerDURATION, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(btnSAVE)
                         .addGap(18, 18, 18)
@@ -145,17 +167,19 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
                         .addComponent(btnDELETE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel5)
                             .addComponent(jLabel2)
                             .addComponent(jLabel3)
                             .addComponent(jLabel4))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtRID, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtMEDNAME, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtDOSAGE, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(spinnerDURATION, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 581, Short.MAX_VALUE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtRID, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)
+                            .addComponent(txtMEDNAME, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(txtDOSAGE, javax.swing.GroupLayout.Alignment.TRAILING))))
                 .addGap(33, 33, 33))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 916, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -164,21 +188,21 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(txtRID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(33, 33, 33)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(txtMEDNAME, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                    .addComponent(txtMEDNAME, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3))
+                .addGap(34, 34, 34)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(txtDOSAGE, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                    .addComponent(txtDOSAGE, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
+                .addGap(27, 27, 27)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
                     .addComponent(spinnerDURATION, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(81, 81, 81)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 64, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSAVE)
                     .addComponent(btnCLEAR)
@@ -188,24 +212,26 @@ public class PrescriptionsPanel extends javax.swing.JPanel {
                 .addGap(20, 20, 20))
         );
 
-        jLabel1.setText("PRESCRIPTION INFORMATION");
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("PRESCRIPTION FORM");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(330, 330, 330)
                 .addComponent(jLabel1)
-                .addGap(473, 473, 473))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+                .addGap(25, 25, 25)
                 .addComponent(jLabel1)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -227,114 +253,208 @@ int prescriptionID=-1;
 
     private void btnSAVEActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSAVEActionPerformed
         // TODO add your handling code here:
-        try{
-            Connection conn=DatabaseConnection.getConnection();
-            
-        int rid=Integer.parseInt(txtRID.getText());
-        PreparedStatement checkRecord=conn.prepareStatement("SELECT record_id FROM medical_records WHERE record_id=?");
-        checkRecord.setInt(1, rid);
-        ResultSet rsr=checkRecord.executeQuery();
-        
-        if(rsr.next()){
-        JOptionPane.showMessageDialog(null,"Record id"+rid+"doesn't exist");
-        }else{
-            Connection cons=DatabaseConnection.getConnection();
-        
-        String sql="INSERT INTO prescriptions(record_id,medicine_name,dosage,duration)values(?,?,?,?)";
-        
-        PreparedStatement pst=cons.prepareStatement(sql);
-        pst.setInt(1, rid);
-        
-        pst.setString(2,txtMEDNAME.getText());
-        pst.setString(3,txtDOSAGE.getText());
-        
-        int duration=(int)spinnerDURATION.getValue();
-        pst.setInt(4,duration);
-        
-        
-        
-        pst.executeQuery();
-        JOptionPane.showMessageDialog(null, "BILL SAVED");
+        int rid;
+    try {
+        rid = Integer.parseInt(txtRID.getText().trim());
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Record ID must be a number.");
+        return;
+    }
+    String med = txtMEDNAME.getText().trim();
+    String dosage = txtDOSAGE.getText().trim();
+    if (med.isEmpty() || dosage.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please fill in the medicine name and dosage.");
+        return;
+    }
+    int duration = ((Number) spinnerDURATION.getValue()).intValue();
+
+    String sql = "INSERT INTO prescriptions(record_id, medicine_name, dosage, duration) VALUES (?,?,?,?)";
+    try (Connection conn = DatabaseConnection.getConnection()) {
+        if (conn == null) {
+            return;
         }
-        }catch(Exception e){
-        JOptionPane.showMessageDialog(null,"Error"+e.getMessage());
+        if (!recordExists(conn, rid)) {
+            JOptionPane.showMessageDialog(this, "Record ID " + rid + " does not exist.");
+            return;
         }
+        try (PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setInt(1, rid);
+            pst.setString(2, med);
+            pst.setString(3, dosage);
+            pst.setInt(4, duration);
+            pst.executeUpdate();
+        }
+        JOptionPane.showMessageDialog(this, "Prescription saved.");
+        loadPrescriptions("");
+        clearForm();
+    } catch (SQLException e) {
+        showError("Saving the prescription", e);
+    }
     }//GEN-LAST:event_btnSAVEActionPerformed
 
     private void btnCLEARActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCLEARActionPerformed
         // TODO add your handling code here:
-        txtDOSAGE.setText("");
-        txtMEDNAME.setText("");
-        txtRID.setText("");
+         clearForm();
     }//GEN-LAST:event_btnCLEARActionPerformed
 
     private void btnnUPDATEActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnnUPDATEActionPerformed
         // TODO add your handling code here:
-        try{
-            if(prescriptionID==-1){
-            JOptionPane.showMessageDialog(null,"Choose a valid Prescription id");}
-            
-            int rid=Integer.parseInt(txtRID.getText());
-            Connection conn=DatabaseConnection.getConnection();
-            
-            String sql="UPDATE prescriptions SET record_id=?,medicine_name=?,dosage=?,duration=? WHERE prescription_id=?";
-          PreparedStatement pst=conn.prepareStatement(sql);
-          pst.setInt(1, rid);
-         
-          pst.setString(2,txtMEDNAME.getText());
-          pst.setString(3,txtDOSAGE.getText());
-          
-          int duration=(int)spinnerDURATION.getValue();
-        pst.setInt(4,duration);
-        
-        pst.setInt(5, prescriptionID);
-        pst.executeQuery();
-          
-        }catch(Exception e){
-        JOptionPane.showMessageDialog(null,"Error" + e.getMessage());}
+        if (prescriptionID == -1) {
+        JOptionPane.showMessageDialog(this, "Select a prescription from the table first.");
+        return;
+    }
+    int rid;
+    try {
+        rid = Integer.parseInt(txtRID.getText().trim());
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Record ID must be a number.");
+        return;
+    }
+    String med = txtMEDNAME.getText().trim();
+    String dosage = txtDOSAGE.getText().trim();
+    if (med.isEmpty() || dosage.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please fill in the medicine name and dosage.");
+        return;
+    }
+    int duration = ((Number) spinnerDURATION.getValue()).intValue();
+
+    String sql = "UPDATE prescriptions SET record_id=?, medicine_name=?, dosage=?, duration=? WHERE prescription_id=?";
+    try (Connection conn = DatabaseConnection.getConnection()) {
+        if (conn == null) {
+            return;
+        }
+        if (!recordExists(conn, rid)) {
+            JOptionPane.showMessageDialog(this, "Record ID " + rid + " does not exist.");
+            return;
+        }
+        try (PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setInt(1, rid);
+            pst.setString(2, med);
+            pst.setString(3, dosage);
+            pst.setInt(4, duration);
+            pst.setInt(5, prescriptionID);
+            pst.executeUpdate();
+        }
+        JOptionPane.showMessageDialog(this, "Prescription updated.");
+        loadPrescriptions("");
+        clearForm();
+    } catch (SQLException e) {
+        showError("Updating the prescription", e);
+    }
     }//GEN-LAST:event_btnnUPDATEActionPerformed
 
     private void btnSEARCHActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSEARCHActionPerformed
         // TODO add your handling code here:
+        String ridText = txtRID.getText().trim();
+    String med = txtMEDNAME.getText().trim();
+    if (!ridText.isEmpty()) {
+        try {
+            loadPrescriptions(" WHERE record_id = ?", Integer.parseInt(ridText));
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Record ID must be a number.");
+        }
+    } else if (!med.isEmpty()) {
+        loadPrescriptions(" WHERE medicine_name LIKE ?", "%" + med + "%");
+    } else {
+        loadPrescriptions(""); // nothing typed: show everything
+    }
     }//GEN-LAST:event_btnSEARCHActionPerformed
 
     private void btnDELETEActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDELETEActionPerformed
         // TODO add your handling code here:
-        if(prescriptionID==-1){
-          JOptionPane.showMessageDialog(null,"Please select a valid row");
-          return;
+       if (prescriptionID == -1) {
+        JOptionPane.showMessageDialog(this, "Please select a prescription from the table first.");
+        return;
+    }
+    int choice = JOptionPane.showConfirmDialog(this,
+            "Delete this prescription?", "Confirm delete", JOptionPane.YES_NO_OPTION);
+    if (choice != JOptionPane.YES_OPTION) {
+        return;
+    }
+    try (Connection conn = DatabaseConnection.getConnection()) {
+        if (conn == null) {
+            return;
         }
-        int dialogResult=JOptionPane.showConfirmDialog(null,"Are you sure you want to delete this patient data","waning",YES_NO_OPTION);
-        if(dialogResult==JOptionPane.YES_OPTION){
-        try{
-            
-        Connection conn=DatabaseConnection.getConnection();
-        
-        String sql="DELETE FROM prescriptions WHERE prescription_id=?";
-        PreparedStatement pst=conn.prepareStatement(sql);
-        
-        pst.setInt(1, prescriptionID);
-        pst.executeQuery();
-        
-        JOptionPane.showMessageDialog(null,"PRESCRIPTION DELETED SUCCESSFULLY");
-            
-        }catch(Exception e){
-            JOptionPane.showMessageDialog(null, "Error"+e.getMessage());
-        }}
+        try (PreparedStatement pst = conn.prepareStatement(
+                "DELETE FROM prescriptions WHERE prescription_id=?")) {
+            pst.setInt(1, prescriptionID);
+            pst.executeUpdate();
+        }
+        JOptionPane.showMessageDialog(this, "Prescription deleted.");
+        loadPrescriptions("");
+        clearForm();
+    } catch (SQLException e) {
+        showError("Deleting the prescription", e);
+    }
     }//GEN-LAST:event_btnDELETEActionPerformed
 
     private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
         // TODO add your handling code here:
-        int row=jTable1.getSelectedRow();
-        
-        prescriptionID=Integer.parseInt(jTable1.getValueAt(row, 0).toString());
-        txtRID.setText(jTable1.getValueAt(row, 1).toString());
-        txtMEDNAME.setText(jTable1.getValueAt(row, 2).toString());
-        txtDOSAGE.setText(jTable1.getValueAt(row, 3).toString());
-        int duration =Integer.parseInt(jTable1.getValueAt(row, 4).toString());
-        spinnerDURATION.setValue(duration);
+        int row = jTable1.getSelectedRow();
+    if (row == -1) {
+        return;
+    }
+    prescriptionID = Integer.parseInt(jTable1.getValueAt(row, 0).toString());
+    txtRID.setText(jTable1.getValueAt(row, 1).toString());
+    txtMEDNAME.setText(jTable1.getValueAt(row, 2).toString());
+    txtDOSAGE.setText(jTable1.getValueAt(row, 3).toString());
+    int duration = Integer.parseInt(jTable1.getValueAt(row, 4).toString());
+    spinnerDURATION.setValue(Math.max(1, duration));
     }//GEN-LAST:event_jTable1MouseClicked
 
+    private static final java.util.logging.Logger LOGGER =
+        java.util.logging.Logger.getLogger(PrescriptionsPanel.class.getName());
+
+private void loadPrescriptions(String filterSql, Object... params) {
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+    model.setRowCount(0);
+    String sql = "SELECT prescription_id, record_id, medicine_name, dosage, duration "
+            + "FROM prescriptions" + filterSql + " ORDER BY prescription_id";
+    try (Connection conn = DatabaseConnection.getConnection()) {
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement pst = conn.prepareStatement(sql)) {
+            for (int i = 0; i < params.length; i++) {
+                pst.setObject(i + 1, params[i]);
+            }
+            try (ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    model.addRow(new Object[]{
+                        rs.getInt("prescription_id"), rs.getInt("record_id"),
+                        rs.getString("medicine_name"), rs.getString("dosage"),
+                        rs.getInt("duration")});
+                }
+            }
+        }
+    } catch (SQLException e) {
+        showError("Loading prescriptions", e);
+    }
+}
+
+private boolean recordExists(Connection conn, int rid) throws SQLException {
+    try (PreparedStatement p = conn.prepareStatement(
+            "SELECT 1 FROM medical_records WHERE record_id=?")) {
+        p.setInt(1, rid);
+        try (ResultSet rs = p.executeQuery()) {
+            return rs.next();
+        }
+    }
+}
+
+private void clearForm() {
+    txtRID.setText("");
+    txtMEDNAME.setText("");
+    txtDOSAGE.setText("");
+    spinnerDURATION.setValue(1);
+    prescriptionID = -1;
+    jTable1.clearSelection();
+}
+
+private void showError(String action, Exception e) {
+    LOGGER.log(java.util.logging.Level.SEVERE, action + " failed", e);
+    JOptionPane.showMessageDialog(this, action + " failed. Check the details and try again.");
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCLEAR;

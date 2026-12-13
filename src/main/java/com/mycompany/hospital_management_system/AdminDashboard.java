@@ -14,7 +14,7 @@ public class AdminDashboard extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminDashboard.class.getName());
         private int userRole;
-        
+        CardLayout cardLayout;
 
     /**
      * Creates new form AdminDashboard
@@ -25,25 +25,33 @@ public class AdminDashboard extends javax.swing.JFrame {
 
     AdminDashboard(int role) {
         initComponents();
+        //centers window to middle of screen
+        this.setLocationRelativeTo(null);
+        
         //userRole is defined as global variable instead of creating a class for it
     this.userRole = role;
-        CardLayout cardLayout = (java.awt.CardLayout)mainPanel.getLayout();
-    
+        cardLayout = (java.awt.CardLayout)mainPanel.getLayout();
+        
+   
     mainPanel.add(new PatientsPanel(),"Patients");
     mainPanel.add(new DoctorPanel(),"Doctors");
     mainPanel.add(new AppoitnmetnsPanel(),"Appointments");
-    mainPanel.add(new MedicalRecords(),"Medical Records");
+    mainPanel.add(new MedicalRecords(),"MedicalRecords");
     mainPanel.add(new PrescriptionsPanel(),"Prescriptions");
     mainPanel.add(new BillsPanel(),"Bills");
     
+    
+        
+    
     applyPermissions(role);
     
-    
+    // DELETE the 'throw new UnsupportedOperationException' line that was here!
     
     // Call a custom method to handle permissions
-    applyPermissions(role);
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    
+      
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -55,64 +63,22 @@ public class AdminDashboard extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        mainPanel = new javax.swing.JPanel();
         btnPATIENTS = new javax.swing.JButton();
         btnDOCTORS = new javax.swing.JButton();
         btnAPPOINT = new javax.swing.JButton();
         btnMEDICAL = new javax.swing.JButton();
         btnPRESCRIPTION = new javax.swing.JButton();
         btnBILLS = new javax.swing.JButton();
+        btnLOGOUT = new javax.swing.JButton();
+        mainPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(255, 102, 102));
+        jPanel1.setBackground(new java.awt.Color(44, 62, 80));
 
-        jPanel2.setBackground(new java.awt.Color(255, 153, 153));
-
-        jPanel3.setBackground(new java.awt.Color(255, 102, 102));
-
-        jLabel1.setText("WELCOME USER!");
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(119, 119, 119)
-                .addComponent(jLabel1)
-                .addContainerGap(527, Short.MAX_VALUE))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addContainerGap(24, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(21, 21, 21))
-        );
-
-        mainPanel.setLayout(new java.awt.CardLayout());
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-
+        btnPATIENTS.setBackground(new java.awt.Color(52, 152, 221));
+        btnPATIENTS.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnPATIENTS.setText("Patients");
         btnPATIENTS.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -120,21 +86,65 @@ public class AdminDashboard extends javax.swing.JFrame {
             }
         });
 
+        btnDOCTORS.setBackground(new java.awt.Color(52, 152, 221));
+        btnDOCTORS.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnDOCTORS.setText("Doctors");
+        btnDOCTORS.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDOCTORSActionPerformed(evt);
+            }
+        });
 
+        btnAPPOINT.setBackground(new java.awt.Color(52, 152, 221));
+        btnAPPOINT.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnAPPOINT.setText("Appointments");
+        btnAPPOINT.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAPPOINTActionPerformed(evt);
+            }
+        });
 
+        btnMEDICAL.setBackground(new java.awt.Color(52, 152, 221));
+        btnMEDICAL.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnMEDICAL.setText("Medical Records");
+        btnMEDICAL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnMEDICALActionPerformed(evt);
+            }
+        });
 
+        btnPRESCRIPTION.setBackground(new java.awt.Color(52, 152, 221));
+        btnPRESCRIPTION.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnPRESCRIPTION.setText("Prescriptions");
+        btnPRESCRIPTION.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPRESCRIPTIONActionPerformed(evt);
+            }
+        });
 
+        btnBILLS.setBackground(new java.awt.Color(52, 152, 221));
+        btnBILLS.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnBILLS.setText("Bills");
+        btnBILLS.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBILLSActionPerformed(evt);
+            }
+        });
+
+        btnLOGOUT.setBackground(new java.awt.Color(52, 152, 221));
+        btnLOGOUT.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        btnLOGOUT.setText("LogOut");
+        btnLOGOUT.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLOGOUTActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnBILLS)
@@ -142,29 +152,36 @@ public class AdminDashboard extends javax.swing.JFrame {
                     .addComponent(btnAPPOINT)
                     .addComponent(btnDOCTORS)
                     .addComponent(btnPATIENTS)
-                    .addComponent(btnMEDICAL))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                    .addComponent(btnMEDICAL)
+                    .addComponent(btnLOGOUT))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(112, 112, 112)
+                .addContainerGap(160, Short.MAX_VALUE)
                 .addComponent(btnPATIENTS)
-                .addGap(18, 18, 18)
+                .addGap(33, 33, 33)
                 .addComponent(btnDOCTORS)
-                .addGap(18, 18, 18)
+                .addGap(31, 31, 31)
                 .addComponent(btnAPPOINT)
-                .addGap(18, 18, 18)
+                .addGap(31, 31, 31)
                 .addComponent(btnMEDICAL)
-                .addGap(18, 18, 18)
+                .addGap(30, 30, 30)
                 .addComponent(btnPRESCRIPTION)
-                .addGap(18, 18, 18)
+                .addGap(32, 32, 32)
                 .addComponent(btnBILLS)
-                .addContainerGap(160, Short.MAX_VALUE))
+                .addGap(26, 26, 26)
+                .addComponent(btnLOGOUT)
+                .addGap(31, 31, 31))
         );
+
+        mainPanel.setBackground(new java.awt.Color(236, 240, 241));
+        mainPanel.setLayout(new java.awt.CardLayout());
+
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("WELCOME USER");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -172,13 +189,24 @@ public class AdminDashboard extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(117, 117, 117)
+                        .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(171, 171, 171)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 357, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 169, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(15, 15, 15)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(mainPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -189,47 +217,68 @@ public class AdminDashboard extends javax.swing.JFrame {
         cardLayout.show(mainPanel,"Patients");
     }//GEN-LAST:event_btnPATIENTSActionPerformed
 
+    private void btnDOCTORSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDOCTORSActionPerformed
+        // TODO add your handling code here:
+        cardLayout.show(mainPanel,"Doctors");
+    }//GEN-LAST:event_btnDOCTORSActionPerformed
+
+    private void btnAPPOINTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAPPOINTActionPerformed
+        // TODO add your handling code here:
+        cardLayout.show(mainPanel,"Appointments");
+    }//GEN-LAST:event_btnAPPOINTActionPerformed
+
+    private void btnMEDICALActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMEDICALActionPerformed
+        // TODO add your handling code here:
+        cardLayout.show(mainPanel,"MedicalRecords");
+    }//GEN-LAST:event_btnMEDICALActionPerformed
+
+    private void btnPRESCRIPTIONActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPRESCRIPTIONActionPerformed
+        // TODO add your handling code here:
+        cardLayout.show(mainPanel,"Prescriptions");
+    }//GEN-LAST:event_btnPRESCRIPTIONActionPerformed
+
+    private void btnBILLSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBILLSActionPerformed
+        // TODO add your handling code here:
+        cardLayout.show(mainPanel,"Bills");
+    }//GEN-LAST:event_btnBILLSActionPerformed
+
+    private void btnLOGOUTActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLOGOUTActionPerformed
+        // TODO add your handling code here:
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this, 
+            "Are you sure you want to log out?", 
+            "Logout Confirmation", 
+            javax.swing.JOptionPane.YES_NO_OPTION);
+
+    // 2. If they click 'Yes'
+    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+        // Open the Login Frame
+        new LoginFrame().setVisible(true);
+        
+        // Close the current Dashboard window
+        this.dispose(); 
+    }
+    }//GEN-LAST:event_btnLOGOUTActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new AdminDashboard().setVisible(true));
-    }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAPPOINT;
     private javax.swing.JButton btnBILLS;
     private javax.swing.JButton btnDOCTORS;
+    private javax.swing.JButton btnLOGOUT;
     private javax.swing.JButton btnMEDICAL;
     private javax.swing.JButton btnPATIENTS;
     private javax.swing.JButton btnPRESCRIPTION;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel mainPanel;
     // End of variables declaration//GEN-END:variables
 
     private void applyPermissions(int role) {
-        
+      // Role 1 = Admin, Role 2 = Doctor, Role 3 = Receptionist  
     if (userRole == 3) {
         btnPRESCRIPTION.setVisible(false); // Hide clinical data from reception
         btnDOCTORS.setEnabled(false);       // Disable editing doctor profiles
