@@ -1,16 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
-
 package com.mycompany.hospital_management_system;
 
-/**
- *
- * @author HP
- */
+import com.formdev.flatlaf.FlatLightLaf;
+
 public class Hospital_Management_System {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        FlatLightLaf.setup();
+        java.awt.EventQueue.invokeLater(() -> new LoginFrame().setVisible(true));
     }
 }
